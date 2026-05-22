@@ -30,6 +30,7 @@ async function buildAll() {
     external: [
       "*.node",
       "sharp",
+      "node-telegram-bot-api",
       "better-sqlite3",
       "sqlite3",
       "canvas",

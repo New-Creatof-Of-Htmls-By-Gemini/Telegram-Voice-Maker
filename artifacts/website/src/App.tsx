@@ -6,13 +6,167 @@ import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
 
+const VOICES_EN = ["Alan", "Bdl", "Clb", "Slt"];
+const VOICES_RU = ["Анна", "Елена", "Ирина", "Александр", "Анатол"];
+
 function Home() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900">Replit Agent is building...</h1>
-        <p className="mt-2 text-sm text-gray-600">Your app will appear here once it's ready.</p>
-      </div>
+    <div className="min-h-screen bg-[#0d0d1a] text-white font-sans">
+      {/* Hero */}
+      <section className="relative flex flex-col items-center justify-center px-6 pt-24 pb-20 text-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1a0a2e] via-[#0d0d1a] to-[#0d0d1a] pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-violet-600/20 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="relative z-10 flex flex-col items-center gap-6 max-w-2xl">
+          <div className="text-7xl select-none">🎙</div>
+          <h1 className="text-5xl md:text-6xl font-extrabold leading-tight tracking-tight">
+            <span className="bg-gradient-to-r from-violet-400 to-purple-300 bg-clip-text text-transparent">
+              RHVoice
+            </span>{" "}
+            TTS Bot
+          </h1>
+          <p className="text-lg md:text-xl text-slate-300 max-w-xl leading-relaxed">
+            High-quality text-to-speech on Telegram, powered by the open-source
+            RHVoice engine. Natural voices in English and Russian.
+          </p>
+          <a
+            href="https://t.me/RHVoiceTTSBot"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex items-center gap-3 bg-violet-600 hover:bg-violet-500 active:bg-violet-700 transition-colors px-8 py-4 rounded-2xl font-bold text-lg shadow-lg shadow-violet-900/40"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-2.01 9.475c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.873.746z" />
+            </svg>
+            Open in Telegram
+          </a>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="px-6 py-16 max-w-5xl mx-auto">
+        <h2 className="text-3xl font-bold text-center mb-10 text-slate-100">
+          Features
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            {
+              icon: "🌍",
+              title: "9 Voices",
+              desc: "4 English & 5 Russian natural-sounding voices from the RHVoice engine",
+            },
+            {
+              icon: "⚡",
+              title: "Instant Audio",
+              desc: "Receive your voice message in seconds, right inside Telegram",
+            },
+            {
+              icon: "⭐",
+              title: "Premium",
+              desc: "Upgrade with 20 Telegram Stars for unlimited daily TTS generation",
+            },
+            {
+              icon: "🔑",
+              title: "Redeem Codes",
+              desc: "Enter a code for instant premium access — no payment required",
+            },
+          ].map((f) => (
+            <div
+              key={f.title}
+              className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col gap-3 hover:bg-white/8 transition-colors"
+            >
+              <div className="text-4xl">{f.icon}</div>
+              <h3 className="text-lg font-semibold text-white">{f.title}</h3>
+              <p className="text-sm text-slate-400 leading-relaxed">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Voices */}
+      <section className="px-6 py-16 bg-white/[0.02] border-y border-white/5">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-10 text-slate-100">
+            Available Voices
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div className="flex flex-col gap-4">
+              <h3 className="text-lg font-semibold text-slate-300 flex items-center gap-2">
+                🇬🇧 English
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {VOICES_EN.map((v) => (
+                  <span
+                    key={v}
+                    className="px-4 py-2 bg-violet-900/40 border border-violet-500/30 rounded-xl text-sm font-medium text-violet-200"
+                  >
+                    {v}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col gap-4">
+              <h3 className="text-lg font-semibold text-slate-300 flex items-center gap-2">
+                🇷🇺 Russian
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {VOICES_RU.map((v) => (
+                  <span
+                    key={v}
+                    className="px-4 py-2 bg-indigo-900/40 border border-indigo-500/30 rounded-xl text-sm font-medium text-indigo-200"
+                  >
+                    {v}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="px-6 py-16 max-w-3xl mx-auto">
+        <h2 className="text-3xl font-bold text-center mb-10 text-slate-100">
+          How it works
+        </h2>
+        <div className="flex flex-col gap-4">
+          {[
+            { n: "1", t: "Start the bot", d: "Send /start in Telegram to open the main menu" },
+            { n: "2", t: "Pick a voice", d: "Choose from 4 English or 5 Russian voices" },
+            { n: "3", t: "Type your text", d: "Send any text up to 1000 characters" },
+            { n: "4", t: "Receive audio", d: "Get a voice message back instantly" },
+          ].map((step) => (
+            <div
+              key={step.n}
+              className="flex items-start gap-5 bg-white/5 border border-white/10 rounded-2xl p-5"
+            >
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-violet-600 flex items-center justify-center font-bold text-lg">
+                {step.n}
+              </div>
+              <div>
+                <p className="font-semibold text-white">{step.t}</p>
+                <p className="text-sm text-slate-400 mt-1">{step.d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 px-6 py-10 text-center">
+        <p className="text-slate-400 text-sm">
+          Powered by{" "}
+          <a
+            href="https://rhvoice.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-400 hover:text-violet-300 transition-colors underline underline-offset-2"
+          >
+            RHVoice
+          </a>{" "}
+          — open-source TTS engine by Olga Yakovleva
+        </p>
+      </footer>
     </div>
   );
 }
