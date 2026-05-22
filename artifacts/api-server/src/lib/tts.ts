@@ -5,20 +5,32 @@ import * as fs from "fs";
 import * as crypto from "crypto";
 import { logger } from "./logger";
 
-const SYNTH_SCRIPT = path.join(__dirname, "..", "synth.py");
+const SYNTH_BIN = path.join(__dirname, "..", "synth_bin");
 
-export async function synthesize(text: string, voice: string): Promise<Buffer> {
+export interface SynthOptions {
+  speed?: number;  // -1.0 to 1.0, default 0
+  pitch?: number;  // -1.0 to 1.0, default 0
+}
+
+export async function synthesize(
+  text: string,
+  voice: string,
+  opts: SynthOptions = {},
+): Promise<Buffer> {
+  const { speed = 0, pitch = 0 } = opts;
   const tmpFile = path.join(
     os.tmpdir(),
     `rhvoice_${crypto.randomBytes(8).toString("hex")}.wav`,
   );
 
   return new Promise((resolve, reject) => {
-    logger.info({ voice, textLen: text.length }, "Starting TTS synthesis");
+    logger.info({ voice, speed, pitch, textLen: text.length }, "TTS synthesis start");
 
-    const proc = spawn("python3", [SYNTH_SCRIPT, voice, tmpFile], {
-      env: { ...process.env },
-    });
+    const proc = spawn(
+      SYNTH_BIN,
+      [voice, tmpFile, String(speed.toFixed(2)), String(pitch.toFixed(2))],
+      { env: { ...process.env } },
+    );
 
     proc.stdin.write(text, "utf8");
     proc.stdin.end();
@@ -32,18 +44,14 @@ export async function synthesize(text: string, voice: string): Promise<Buffer> {
       if (code === 0) {
         try {
           const data = fs.readFileSync(tmpFile);
-          try {
-            fs.unlinkSync(tmpFile);
-          } catch {}
-          logger.info({ voice, bytes: data.length }, "TTS synthesis complete");
+          try { fs.unlinkSync(tmpFile); } catch {}
+          logger.info({ voice, bytes: data.length }, "TTS synthesis done");
           resolve(data);
         } catch (err) {
           reject(new Error(`Failed to read WAV output: ${err}`));
         }
       } else {
-        try {
-          fs.unlinkSync(tmpFile);
-        } catch {}
+        try { fs.unlinkSync(tmpFile); } catch {}
         reject(
           new Error(
             `Synthesis failed (exit ${code}): ${stderrOut.trim() || "unknown error"}`,
