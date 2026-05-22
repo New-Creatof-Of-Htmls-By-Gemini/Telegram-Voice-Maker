@@ -87,6 +87,7 @@ function voiceSelectKeyboard(
       { text: isPitchHigh   ? "✅ 📈 High"   : "📈 High",   callback_data: `pitch_high_${voiceId}` },
     ],
     [
+      { text: "🔊 Sample", callback_data: `sample_${voiceId}` },
       { text: "▶️ Start TTS", callback_data: `start_tts_${voiceId}` },
     ],
     [
@@ -143,7 +144,7 @@ async function sendWelcome(
   await tryDelete(bot, chatId, prevMsgId);
   const imgPath = getImagePath("welcome");
   const caption =
-    "👋 *Welcome to RHVoice TTS Bot\\!*\n\n" +
+    "👋 *Welcome to AMVoice Bot\\!*\n\n" +
     "Convert text to natural\\-sounding speech\\.\n\n" +
     "🎙 *9 voices* — English & Russian\n" +
     "⭐ *Premium* — unlimited TTS \\(20 Stars\\)\n\n" +
@@ -298,6 +299,51 @@ export function startBot(): TelegramBot {
       return;
     }
 
+    /* ── voice sample ── */
+    if (data.startsWith("sample_")) {
+      const voiceId = data.slice(7);
+      const voice = VOICE_MAP.get(voiceId);
+      if (!voice) return;
+      const sampleText = voice.lang === "en"
+        ? `Hello! This is a voice sample. My name is ${voice.id.charAt(0).toUpperCase() + voice.id.slice(1)}. Welcome to AMVoice Bot!`
+        : `Привет! Это пример голоса. Добро пожаловать в AMVoice Bot!`;
+
+      const genMsg = await bot.sendMessage(
+        chatId,
+        `⏳ *Generating sample…*\n🎙 *${voice.display}*`,
+        { parse_mode: "Markdown" },
+      );
+      try {
+        const wavBuffer = await synthesize(sampleText, voiceId, {
+          speed: s.speed,
+          pitch: s.pitch,
+        });
+        try { await bot.deleteMessage(chatId, genMsg.message_id); } catch {}
+        await bot.sendVoice(chatId, wavBuffer, {
+          caption: `🔊 Sample — *${voice.display}*`,
+          parse_mode: "Markdown",
+          reply_markup: {
+            inline_keyboard: [
+              [
+                { text: "▶️ Start TTS", callback_data: `start_tts_${voiceId}` },
+                { text: "🔙 Back", callback_data: `voice_${voiceId}` },
+              ],
+            ],
+          },
+        });
+      } catch (err) {
+        logger.error({ err }, "Sample synthesis error");
+        const errMsg = err instanceof Error ? err.message : String(err);
+        try {
+          await bot.editMessageText(`❌ Sample failed: ${errMsg}`, {
+            chat_id: chatId,
+            message_id: genMsg.message_id,
+          });
+        } catch {}
+      }
+      return;
+    }
+
     /* ── start TTS flow ── */
     if (data.startsWith("start_tts_")) {
       const voiceId = data.slice(10);
@@ -383,7 +429,7 @@ export function startBot(): TelegramBot {
       try {
         await bot.sendInvoice(
           chatId,
-          "RHVoice TTS Premium",
+          "AMVoice Premium",
           "Unlimited text-to-speech with all 9 voices. No daily limits!",
           "rhvoice_premium",
           "",
@@ -548,7 +594,7 @@ export function startBot(): TelegramBot {
     const s = getState(chatId);
     const sent = await bot.sendMessage(
       chatId,
-      "✅ *Payment received\\! Premium activated\\!*\n\n✨ You now have *unlimited TTS* for life\\.\n\nEnjoy all 9 voices with no restrictions\\!",
+      "✅ *Payment received\\! AMVoice Premium activated\\!*\n\n✨ You now have *unlimited TTS* for life\\.\n\nEnjoy all 9 voices with no restrictions\\!",
       {
         parse_mode: "MarkdownV2",
         reply_markup: {

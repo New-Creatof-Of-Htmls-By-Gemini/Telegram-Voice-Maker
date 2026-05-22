@@ -21,16 +21,16 @@ function Home() {
           <div className="text-7xl select-none">🎙</div>
           <h1 className="text-5xl md:text-6xl font-extrabold leading-tight tracking-tight">
             <span className="bg-gradient-to-r from-violet-400 to-purple-300 bg-clip-text text-transparent">
-              RHVoice
+              AMVoice
             </span>{" "}
-            TTS Bot
+            Bot
           </h1>
           <p className="text-lg md:text-xl text-slate-300 max-w-xl leading-relaxed">
-            High-quality text-to-speech on Telegram, powered by the open-source
-            RHVoice engine. Natural voices in English and Russian.
+            Text-to-speech on Telegram with natural-sounding voices.
+            English & Russian, speed & pitch controls, premium access.
           </p>
           <a
-            href="https://t.me/RHVoiceTTSBot"
+            href="https://t.me/AMVoiceBot"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-2 inline-flex items-center gap-3 bg-violet-600 hover:bg-violet-500 active:bg-violet-700 transition-colors px-8 py-4 rounded-2xl font-bold text-lg shadow-lg shadow-violet-900/40"
@@ -53,12 +53,12 @@ function Home() {
             {
               icon: "🌍",
               title: "9 Voices",
-              desc: "4 English & 5 Russian natural-sounding voices from the RHVoice engine",
+              desc: "4 English & 5 Russian voices — preview any voice with the Sample button",
             },
             {
-              icon: "⚡",
-              title: "Instant Audio",
-              desc: "Receive your voice message in seconds, right inside Telegram",
+              icon: "🎛️",
+              title: "Speed & Pitch",
+              desc: "Adjust speech speed (Slow/Normal/Fast) and pitch (Low/Normal/High) per voice",
             },
             {
               icon: "⭐",
@@ -91,7 +91,7 @@ function Home() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             <div className="flex flex-col gap-4">
-              <h3 className="text-lg font-semibold text-slate-300 flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-slate-300">
                 🇬🇧 English
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -106,7 +106,7 @@ function Home() {
               </div>
             </div>
             <div className="flex flex-col gap-4">
-              <h3 className="text-lg font-semibold text-slate-300 flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-slate-300">
                 🇷🇺 Russian
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -131,10 +131,10 @@ function Home() {
         </h2>
         <div className="flex flex-col gap-4">
           {[
-            { n: "1", t: "Start the bot", d: "Send /start in Telegram to open the main menu" },
-            { n: "2", t: "Pick a voice", d: "Choose from 4 English or 5 Russian voices" },
-            { n: "3", t: "Type your text", d: "Send any text up to 1000 characters" },
-            { n: "4", t: "Receive audio", d: "Get a voice message back instantly" },
+            { n: "1", t: "Start the bot", d: 'Send /start in Telegram to open the main menu' },
+            { n: "2", t: "Pick a voice", d: "Choose from 4 English or 5 Russian voices, tap Sample to preview" },
+            { n: "3", t: "Adjust settings", d: "Set your preferred speed and pitch before generating" },
+            { n: "4", t: "Receive audio", d: "Send your text and get a voice message back instantly" },
           ].map((step) => (
             <div
               key={step.n}
@@ -154,17 +154,16 @@ function Home() {
 
       {/* Footer */}
       <footer className="border-t border-white/10 px-6 py-10 text-center">
-        <p className="text-slate-400 text-sm">
-          Powered by{" "}
+        <p className="text-slate-500 text-sm">
+          AMVoice Bot — built with{" "}
           <a
             href="https://rhvoice.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-400 hover:text-violet-300 transition-colors underline underline-offset-2"
+            className="text-slate-400 hover:text-slate-300 transition-colors"
           >
-            RHVoice
-          </a>{" "}
-          — open-source TTS engine by Olga Yakovleva
+            open-source TTS engine
+          </a>
         </p>
       </footer>
     </div>

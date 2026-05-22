@@ -19,7 +19,7 @@ const CONFIGS: ImageConfig[] = [
     src: "welcome.png",
     dst: "welcome_final.png",
     title: "Welcome to",
-    subtitle: "RHVoice TTS Bot",
+    subtitle: "AMVoice Bot",
     note: "Text to Speech \u2022 9 Voices",
     titleColor: "#ffffff",
   },
