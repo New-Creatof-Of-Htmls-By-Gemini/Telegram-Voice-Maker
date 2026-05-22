@@ -30,7 +30,7 @@ function Home() {
             English & Russian, speed & pitch controls, premium access.
           </p>
           <a
-            href="https://t.me/AMVoiceBot"
+            href="https://t.me/Tts_maker35_bot"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-2 inline-flex items-center gap-3 bg-violet-600 hover:bg-violet-500 active:bg-violet-700 transition-colors px-8 py-4 rounded-2xl font-bold text-lg shadow-lg shadow-violet-900/40"
@@ -129,12 +129,14 @@ function Home() {
         <h2 className="text-3xl font-bold text-center mb-10 text-slate-100">
           How it works
         </h2>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6">
           {[
             { n: "1", t: "Start the bot", d: 'Send /start in Telegram to open the main menu' },
             { n: "2", t: "Pick a voice", d: "Choose from 4 English or 5 Russian voices, tap Sample to preview" },
             { n: "3", t: "Adjust settings", d: "Set your preferred speed and pitch before generating" },
-            { n: "4", t: "Receive audio", d: "Send your text and get a voice message back instantly" },
+            { n: "4", t: "Hear the sample", d: "Test a sample before generating your own text" },
+            { n: "5", t: "Receive audio", d: "Send your text and get a voice message back instantly" },
+            { n: "6", t: "Cheap premium", d: "Get unlimited usage for just 20 Stars!" },
           ].map((step) => (
             <div
               key={step.n}
@@ -157,12 +159,11 @@ function Home() {
         <p className="text-slate-500 text-sm">
           AMVoice Bot — built with{" "}
           <a
-            href="https://rhvoice.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-400 hover:text-slate-300 transition-colors"
+            className="text-slate-500"
           >
-            open-source TTS engine
+            private-source TTS engine
           </a>
         </p>
       </footer>

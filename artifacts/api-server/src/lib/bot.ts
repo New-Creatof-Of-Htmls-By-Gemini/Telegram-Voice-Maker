@@ -429,12 +429,12 @@ export function startBot(): TelegramBot {
       try {
         await bot.sendInvoice(
           chatId,
-          "AMVoice Premium",
+          "AMVoice Premium (BLACK FRIDAY!)",
           "Unlimited text-to-speech with all 9 voices. No daily limits!",
-          "rhvoice_premium",
+          "rhvoice_premium (BLACK FRIDAY!)",
           "",
           "XTR",
-          [{ label: "Premium (Lifetime)", amount: 20 }],
+          [{ label: "Premium (Lifetime)", amount: 10 }],
         );
       } catch (err) {
         logger.error({ err }, "sendInvoice error");
@@ -506,7 +506,7 @@ export function startBot(): TelegramBot {
             parse_mode: "Markdown",
             reply_markup: {
               inline_keyboard: [
-                [{ text: "⭐ Buy Premium — 20 Stars", callback_data: "buy_premium" }],
+                [{ text: "⭐ Buy Premium — 10 Stars (BLACK FRIDAY!)", callback_data: "buy_premium" }],
                 [{ text: "🔑 Redeem Code", callback_data: "enter_code" }],
                 [{ text: "🏠 Back", callback_data: "back_to_start" }],
               ],

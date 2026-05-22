@@ -1,8 +1,8 @@
 {
   "8239889696": {
-    "premium": false,
-    "premiumExpiry": 0,
-    "dailyCount": 1,
+    "premium": true,
+    "premiumExpiry": -1,
+    "dailyCount": 6,
     "lastDate": "2026-05-22"
   }
 }
